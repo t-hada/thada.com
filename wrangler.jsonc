@@ -1,0 +1,12 @@
+{
+  // Cloudflare Workers の静的アセット配信の設定。ビルドコマンド（npm run build）はダッシュボードの Workers Builds 側で設定する
+  "name": "thada-com",
+  "compatibility_date": "2026-12-13",
+  "assets": {
+    "directory": "./dist",
+    // /post → post.html、/library/ → library/index.html のように .html を省いた URL で配信する
+    "html_handling": "auto-trailing-slash"
+  },
+  "workers_dev": true,
+  "routes": [{ "pattern": "pixiewing.net", "custom_domain": true }]
+}
