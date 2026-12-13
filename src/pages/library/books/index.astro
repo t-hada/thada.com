@@ -17,6 +17,7 @@ const libraryBooks = joinLibraryBooks(books, records, displays).sort((a, b) =>
       <h1>本の一覧</h1>
       <p class="page-lead">図書館に並んでいる本の目録です。<a class="text-link" href="/library/">3D の図書館で眺める →</a></p>
     </header>
+    {libraryBooks.length === 0 && <p class="book-list-empty">まだ本を並べていません。これから読んで埋めていきます。</p>}
     <ul class="book-list">
       {
         libraryBooks.map(({ book, record }) => (
@@ -54,6 +55,10 @@ const libraryBooks = joinLibraryBooks(books, records, displays).sort((a, b) =>
   .page-lead {
     margin: 0;
     color: var(--text-soft);
+  }
+
+  .book-list-empty {
+    color: var(--text-muted);
   }
 
   .book-list {
