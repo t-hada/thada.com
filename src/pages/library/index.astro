@@ -1,0 +1,27 @@
+---
+import { LibraryApp } from '../../library/LibraryApp.tsx';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/library.css';
+import { joinLibraryBooks } from '../../lib/bookData.ts';
+import { loadBookDataSet } from '../../lib/loadBookData.ts';
+
+const { books, records, displays, layout } = loadBookDataSet();
+const libraryBooks = joinLibraryBooks(books, records, displays);
+---
+
+<BaseLayout title="Library" fullscreen>
+  <main class="library-stage">
+    <LibraryApp client:only="react" libraryBooks={libraryBooks} layout={layout}>
+      <div slot="fallback" class="library-fallback">
+        <p>図書館を開けています…</p>
+        <p><a href="/library/books/">本の一覧から読む</a></p>
+      </div>
+    </LibraryApp>
+    <noscript>
+      <div class="library-fallback">
+        <p>3D の図書館には JavaScript が必要です。</p>
+        <p><a href="/library/books/">本の一覧から読む</a></p>
+      </div>
+    </noscript>
+  </main>
+</BaseLayout>

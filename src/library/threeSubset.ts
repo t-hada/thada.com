@@ -1,0 +1,52 @@
+/**
+ * three.js のうち図書館で使うクラスだけを再エクスポートする中継モジュール
+ *
+ * React Three Fiber は `import * as THREE from 'three'` で全クラスを登録するため、そのままでは
+ * 使わないクラスまで同梱される。astro.config.mjs でブラウザ向けの 'three' をここに向け、同梱を絞る。
+ * JSX で新しい要素（例: <spotLight>）や three のクラスを使うときは、ここに足す。
+ */
+export {
+  ACESFilmicToneMapping,
+  AmbientLight,
+  BasicShadowMap,
+  BoxGeometry,
+  Camera,
+  CanvasTexture,
+  Clock,
+  Color,
+  ColorManagement,
+  ConeGeometry,
+  CylinderGeometry,
+  Fog,
+  Group,
+  HemisphereLight,
+  Layers,
+  LinearSRGBColorSpace,
+  Matrix4,
+  Mesh,
+  MeshBasicMaterial,
+  MeshStandardMaterial,
+  NoToneMapping,
+  Object3D,
+  OrthographicCamera,
+  PCFShadowMap,
+  PCFSoftShadowMap,
+  PerspectiveCamera,
+  PlaneGeometry,
+  PointLight,
+  Quaternion,
+  Raycaster,
+  RepeatWrapping,
+  RGBAFormat,
+  Scene,
+  ShaderMaterial,
+  SphereGeometry,
+  SRGBColorSpace,
+  Texture,
+  TextureLoader,
+  UnsignedByteType,
+  Vector2,
+  Vector3,
+  VSMShadowMap,
+  WebGLRenderer,
+} from 'three/src/Three.js';

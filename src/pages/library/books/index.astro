@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { bookColor } from '../../../library/books/bookColor.ts';
+import { joinLibraryBooks, ratingStars, statusLabel } from '../../../lib/bookData.ts';
+import { loadBookDataSet } from '../../../lib/loadBookData.ts';
+
+const { books, records, displays } = loadBookDataSet();
+const libraryBooks = joinLibraryBooks(books, records, displays).sort((a, b) =>
+  (b.record.finished_at ?? '') < (a.record.finished_at ?? '') ? -1 : 1,
+);
+---
+
+<BaseLayout title="Books" description="読んできた本と読書記録の一覧。">
+  <main class="container">
+    <header class="page-header">
+      <p class="eyebrow">Books</p>
+      <h1>本の一覧</h1>
+      <p class="page-lead">図書館に並んでいる本の目録です。<a class="text-link" href="/library/">3D の図書館で眺める →</a></p>
+    </header>
+    <ul class="book-list">
+      {
+        libraryBooks.map(({ book, record }) => (
+          <li>
+            <a href={`/library/books/${book.id}/`}>
+              <span class="book-swatch" style={`background: ${bookColor(book)}`} aria-hidden="true" />
+              <span class="book-main">
+                <span class="book-title">{book.title}</span>
+                <span class="book-authors">{book.authors.join('・')}</span>
+              </span>
+              <span class="book-meta">
+                <span>{statusLabel(record.status)}</span>
+                {record.finished_at && <time datetime={record.finished_at}>{record.finished_at.replaceAll('-', '.')}</time>}
+                {record.rating !== null && <span class="book-rating">{ratingStars(record.rating)}</span>}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </main>
+</BaseLayout>
+
+<style>
+  .page-header {
+    padding: clamp(3rem, 9vw, 5rem) 0 2rem;
+  }
+
+  .page-header h1 {
+    margin: 0.3rem 0 0.6rem;
+    font-size: clamp(2rem, 6vw, 2.6rem);
+    letter-spacing: 0.12em;
+  }
+
+  .page-lead {
+    margin: 0;
+    color: var(--text-soft);
+  }
+
+  .book-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .book-list a {
+    display: grid;
+    grid-template-columns: 0.5rem minmax(0, 1fr) auto;
+    gap: 1rem;
+    align-items: center;
+    padding: 1rem 0.2rem;
+    border-bottom: 1px solid var(--rule);
+    text-decoration: none;
+  }
+
+  .book-list a:hover .book-title {
+    color: var(--accent);
+  }
+
+  .book-swatch {
+    align-self: stretch;
+    border-radius: 1px;
+  }
+
+  .book-main {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .book-title {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+
+  .book-authors {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .book-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+
+  .book-rating {
+    color: var(--accent);
+  }
+</style>
