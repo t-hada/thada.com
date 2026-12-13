@@ -1,0 +1,172 @@
+---
+import { Image } from 'astro:assets';
+import profilePhoto from '../../assets/profile.jpeg';
+import type { Profile } from '../../types/profile.ts';
+import { SOCIAL_ICONS } from '../common/socialIcons.ts';
+import T from '../common/T.astro';
+
+interface Props {
+  profile: Profile;
+}
+
+const { profile } = Astro.props;
+---
+
+<section class="hero container" aria-labelledby="hero-name">
+  <div class="hero-text">
+    <p class="eyebrow reveal"><T text={profile.role} /></p>
+    <h1 id="hero-name" class="hero-name reveal" style="--reveal-delay: 0.08s">
+      <T text={profile.name} />
+    </h1>
+    <p class="hero-subname reveal" style="--reveal-delay: 0.12s">
+      <T text={{ ja: profile.name.en, en: profile.name.ja }} />
+    </p>
+    <div class="hero-intro reveal" style="--reveal-delay: 0.2s">
+      <div class="i18n" lang="ja">{profile.intro.ja.map((paragraph) => <p>{paragraph}</p>)}</div>
+      <div class="i18n" lang="en">{profile.intro.en.map((paragraph) => <p>{paragraph}</p>)}</div>
+    </div>
+    <div class="hero-actions reveal" style="--reveal-delay: 0.28s">
+      <a class="button button-primary" href="#contact"><T text={{ ja: 'お仕事のご相談', en: 'Work with me' }} /></a>
+      <a class="button" href="/library/"><T text={{ ja: '図書館', en: 'Library' }} /></a>
+    </div>
+    <ul class="hero-links reveal" style="--reveal-delay: 0.34s">
+      {
+        profile.links.map((link) => {
+          const icon = SOCIAL_ICONS[link.label];
+          return (
+            <li>
+              <a href={link.url} target="_blank" rel="noopener noreferrer" aria-label={link.label} title={link.label}>
+                {icon ? (
+                  <svg viewBox={icon.view_box} aria-hidden="true">
+                    <path d={icon.path} />
+                  </svg>
+                ) : (
+                  link.label
+                )}
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+  <figure class="hero-photo reveal" style="--reveal-delay: 0.18s">
+    <Image src={profilePhoto} alt="鏡越しにカメラを構える羽田翼のモノクロ写真" widths={[480, 800]} sizes="(min-width: 900px) 380px, 90vw" loading="eager" />
+  </figure>
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    padding-top: clamp(3rem, 10vh, 6rem);
+    padding-bottom: 1rem;
+    max-width: calc(64rem + 2 * var(--gutter));
+  }
+
+  @media (min-width: 900px) {
+    .hero {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 4rem;
+    }
+  }
+
+  .hero-name {
+    margin: 0.4rem 0 0;
+    font-size: clamp(2.4rem, 7vw, 3.6rem);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    line-height: 1.25;
+  }
+
+  .hero-subname {
+    margin: 0.3rem 0 1.8rem;
+    font-family: var(--font-serif);
+    color: var(--text-muted);
+    letter-spacing: 0.18em;
+  }
+
+  .hero-intro p {
+    margin: 0 0 1rem;
+    color: var(--text-soft);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 2rem 0 1.6rem;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.6rem 1.3rem;
+    border: 1px solid var(--text);
+    border-radius: 2px;
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.25s;
+  }
+
+  .button:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .button-primary {
+    background: var(--text);
+    color: var(--bg);
+  }
+
+  .button-primary:hover {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  .hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .hero-links a {
+    display: block;
+    color: var(--text-muted);
+    transition: color 0.2s, transform 0.2s;
+  }
+
+  .hero-links a:hover {
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .hero-links svg {
+    display: block;
+    width: 1.3rem;
+    height: 1.3rem;
+    fill: currentColor;
+  }
+
+  .hero-photo {
+    margin: 0;
+  }
+
+  .hero-photo :global(img) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 42% 50%;
+    border: 10px solid var(--bg-raised);
+    box-shadow: 0 18px 40px -18px var(--shadow);
+    transform: rotate(1.5deg);
+  }
+</style>

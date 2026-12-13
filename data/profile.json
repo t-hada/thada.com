@@ -1,0 +1,47 @@
+{
+  "name": {
+    "ja": "羽田 翼",
+    "en": "Tsubasa Hada"
+  },
+  "role": {
+    "ja": "アルゴリズムエンジニア",
+    "en": "Algorithm Engineer"
+  },
+  "intro": {
+    "ja": [
+      "羽田翼です。人間はあんまり好きじゃないですが、文化の総体として人類が好きです。どうやら人類が好きなようです。人生において大切なのは「情緒」だと思っています。胸を張って死ぬために頑張って生きてます。ピクシーダストテクノロジーズというところで新卒として働いています。左利きです。"
+    ],
+    "en": [
+      "I’m Tsubasa Hada. I’m not much of a fan of individual humans, but I love humanity as a cultural whole — it seems I like humanity after all. I believe the most important thing in life is jōcho, a sense of emotional depth. I’m doing my best to live so that I can die with my head held high. I work as a new graduate at a company called Pixie Dust Technologies. I’m left-handed."
+    ]
+  },
+  "contact": {
+    "email": "contact@pixiewing.net",
+    "lead": {
+      "ja": "お仕事のご相談・ご依頼は、メールでお気軽にご連絡ください。",
+      "en": "For work inquiries and collaborations, feel free to reach out by email."
+    }
+  },
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/t-hada"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/t-hada/"
+    },
+    {
+      "label": "Wantedly",
+      "url": "https://www.wantedly.com/id/t_hada"
+    },
+    {
+      "label": "X",
+      "url": "https://x.com/t_hada72"
+    },
+    {
+      "label": "Facebook",
+      "url": "https://www.facebook.com/profile.php?id=100091730731631"
+    }
+  ]
+}

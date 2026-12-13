@@ -1,0 +1,52 @@
+---
+import type { Profile } from '../../types/profile.ts';
+import T from '../common/T.astro';
+
+interface Props {
+  profile: Profile;
+}
+
+const { profile } = Astro.props;
+---
+
+<section id="contact" class="container section" aria-labelledby="contact-heading">
+  <h2 id="contact-heading" class="section-heading">
+    <T text={{ ja: '連絡先', en: 'Contact' }} />
+  </h2>
+  <div class="contact reveal">
+    <T as="p" class="contact-lead" text={profile.contact.lead} />
+    <a class="contact-email" href={`mailto:${profile.contact.email}`}>{profile.contact.email}</a>
+  </div>
+</section>
+
+<style>
+  .contact {
+    padding: clamp(2rem, 6vw, 3.5rem);
+    text-align: center;
+    background: var(--bg-card);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+  }
+
+  .contact-lead {
+    margin: 0 0 1.2rem;
+    color: var(--text-soft);
+  }
+
+  .contact-email {
+    font-family: var(--font-serif);
+    font-size: clamp(1.25rem, 4.5vw, 1.9rem);
+    letter-spacing: 0.06em;
+    color: var(--text);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 0.2rem;
+    transition: color 0.25s, border-color 0.25s;
+    word-break: break-all;
+  }
+
+  .contact-email:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+</style>

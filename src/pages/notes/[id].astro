@@ -1,0 +1,65 @@
+---
+import { render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { getSortedNotes, type Note, noteExcerpt } from '../../lib/notes.ts';
+
+export async function getStaticPaths() {
+  const notes = await getSortedNotes();
+  return notes.map((note, index) => ({
+    params: { id: note.id },
+    props: { note, newer: notes[index - 1] ?? null, older: notes[index + 1] ?? null },
+  }));
+}
+
+interface Props {
+  note: Note;
+  newer: Note | null;
+  older: Note | null;
+}
+
+const { note, newer, older } = Astro.props;
+const { Content } = await render(note);
+const linkLabel = (target: Note) => target.data.title ?? noteExcerpt(target, 30);
+---
+
+<ArticleLayout
+  title={note.data.title}
+  date={note.data.date}
+  tags={note.data.tags}
+  description={note.data.description ?? noteExcerpt(note, 120)}
+  section={{ label: 'Notes', href: '/notes/' }}
+>
+  <Content />
+  <nav slot="after" class="note-pager" aria-label="前後のノート">
+    {newer ? <a href={`/notes/${newer.id}/`}><span class="eyebrow">Newer</span>{linkLabel(newer)}</a> : <span />}
+    {older ? <a class="older" href={`/notes/${older.id}/`}><span class="eyebrow">Older</span>{linkLabel(older)}</a> : <span />}
+  </nav>
+</ArticleLayout>
+
+<style>
+  .note-pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 4rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .note-pager a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    text-decoration: none;
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+  }
+
+  .note-pager a:hover {
+    color: var(--accent);
+  }
+
+  .note-pager .older {
+    text-align: right;
+  }
+</style>

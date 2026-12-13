@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Notes — Tsubasa Hada</title>
+    <!-- 旧サイトの記事 URL（/post?p=<slug>）を新しいノート・論文のページへ転送。静的ホストはクエリで振り分けられないため JS で行う -->
+    <script>
+      (function () {
+        var slug = new URLSearchParams(location.search).get('p');
+        var destinations = { kintaikyo: '/papers/kintaikyo/', year_note_2026: '/notes/year_note_2026/' };
+        location.replace((slug && destinations[slug]) || '/notes/');
+      })();
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=/notes/" /></noscript>
+  </head>
+  <body>
+    <p><a href="/notes/">Notes へ移動しました</a></p>
+  </body>
+</html>

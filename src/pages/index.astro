@@ -1,0 +1,57 @@
+---
+import NoteListItem from '../components/common/NoteListItem.astro';
+import T from '../components/common/T.astro';
+import Contact from '../components/home/Contact.astro';
+import Hero from '../components/home/Hero.astro';
+import LibraryEntrance from '../components/home/LibraryEntrance.astro';
+import Timeline from '../components/home/Timeline.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { loadProfile } from '../lib/loadProfile.ts';
+import { getSortedNotes } from '../lib/notes.ts';
+
+const RECENT_NOTE_COUNT = 4;
+
+const { profile, career } = loadProfile();
+const notes = (await getSortedNotes()).slice(0, RECENT_NOTE_COUNT);
+---
+
+<BaseLayout bilingual description="羽田翼のサイト。経歴、ノート、読んできた本の図書館。">
+  <main>
+    <Hero profile={profile} />
+    <Timeline career={career} />
+
+    <section class="container section" aria-labelledby="notes-heading">
+      <h2 id="notes-heading" class="section-heading">
+        <T text={{ ja: '最近のノート', en: 'Recent notes' }} />
+      </h2>
+      <ul class="note-list reveal">
+        {notes.map((note) => <NoteListItem note={note} />)}
+      </ul>
+      <p class="section-more"><a class="text-link" href="/notes/">Notes →</a></p>
+    </section>
+
+    <section class="section section-entrance" aria-label="Library">
+      <LibraryEntrance />
+    </section>
+
+    <Contact profile={profile} />
+  </main>
+</BaseLayout>
+
+<script>
+  import '../scripts/reveal.ts';
+</script>
+
+<style>
+  .section-more {
+    margin: 1.4rem 0 0;
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+  }
+
+  .section-entrance {
+    max-width: calc(var(--column) + 2 * var(--gutter));
+    margin: 0 auto;
+  }
+</style>

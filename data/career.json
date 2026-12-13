@@ -1,0 +1,106 @@
+[
+  {
+    "id": "ai_contract",
+    "kind": "work",
+    "period": { "ja": "2026.08 — 現在", "en": "Aug 2026 — Present" },
+    "organization": { "ja": "AI 関連企業（業務委託）", "en": "AI company (contract)" },
+    "url": null,
+    "role": { "ja": "AI エンジニア", "en": "AI Engineer" },
+    "summary": {
+      "ja": "可能性を広げるため研究開発的なことをしています。API 設計や AI 組み込みサービスとかもやっていて、そこら辺は AI エンジニア感があります。なんでもできるはずです。",
+      "en": "I do R&D-style work to widen what's possible. I also design APIs and build AI-powered services, which is where I feel most like an AI engineer. I should be able to do just about anything."
+    },
+    "highlights": [],
+    "tags": ["LLM", "Fine-tuning", "Inference design", "Benchmarking"]
+  },
+  {
+    "id": "pixie_dust",
+    "kind": "work",
+    "period": { "ja": "2025.04 — 現在", "en": "Apr 2025 — Present" },
+    "organization": { "ja": "ピクシーダストテクノロジーズ株式会社", "en": "Pixie Dust Technologies, Inc." },
+    "url": null,
+    "role": { "ja": "アルゴリズムエンジニア", "en": "Algorithm Engineer" },
+    "summary": {
+      "ja": "新卒として働いています。アイデンティティはないので、やれと言われたことをやります。やれと言われなくてもやります。専門は一応音声信号処理・画像認識と言っています。愛想のいい人間です。",
+      "en": "I joined as a new graduate. I don't have much of an identity, so I do what I'm asked — and I do things even when I'm not. I say my specialties are audio signal processing and computer vision. I'm a friendly person."
+    },
+    "highlights": [
+      {
+        "title": { "ja": "トッタロー", "en": "Tottarrow" },
+        "body": {
+          "ja": "3 次元空間認識技術と施工管理技術を組み合わせた、配筋検査の支援サービス。現場は配筋を 360° カメラで撮影するだけで、帳票の作成は代行されるため、現場の作業工数を減らせる。",
+          "en": "A rebar inspection support service that combines 3D spatial recognition with construction management know-how. Site teams just film the rebar with a 360° camera, and the inspection reports are produced for them, cutting the work on site."
+        },
+        "url": "https://tottarrow.com/"
+      },
+      {
+        "title": { "ja": "VUEVO", "en": "VUEVO" },
+        "body": {
+          "ja": "聴覚障害や聞こえにくさがある人と聴者のコミュニケーションを支えるサービス。独自開発のワイヤレスマイクで 360° 全方向から集音して発話者の方向を特定し、複数人が同時に話しても「誰が」「何を」話したかをリアルタイムに表示する。翻訳や AI による要約・議事録づくりにも対応。",
+          "en": "A service that supports conversations between people with hearing loss or difficulty and hearing people. A custom wireless microphone picks up sound from all 360° and locates each speaker, so even when several people talk at once it shows who said what, in real time. It also offers translation and AI-generated summaries and minutes."
+        },
+        "url": "https://product.vuevo.net/"
+      }
+    ],
+    "tags": ["Python", "C++", "PyTorch", "OpenCV", "Visual SLAM", "Sound source localization", "LLM / VLM", "AWS"]
+  },
+  {
+    "id": "thesis",
+    "kind": "education",
+    "period": { "ja": "2025.03", "en": "Mar 2025" },
+    "organization": {
+      "ja": "卒業論文「錦帯橋の独自性と技術的ルーツに関する研究」",
+      "en": "Graduation thesis: “Research on the Uniqueness and Technical Roots of Kintai Bridge” (Japanese)"
+    },
+    "url": "/papers/kintaikyo/",
+    "role": null,
+    "summary": {
+      "ja": "卒論を書きました。頑張りました。ある程度まともなことを書いています。再検討は必要ですが。政治のない場所に行くことが大事です。あるいは政治をねじ伏せる力を持つ。",
+      "en": "I wrote a graduation thesis. I worked hard on it, and it says reasonably sensible things — though it still needs another look. What matters is going somewhere free of politics, or having the strength to overpower it."
+    },
+    "highlights": [],
+    "tags": []
+  },
+  {
+    "id": "sasebo_election",
+    "kind": "activity",
+    "period": { "ja": "2023.04", "en": "Apr 2023" },
+    "organization": { "ja": "長崎県佐世保市長選挙 インターンシップ", "en": "Internship, Sasebo mayoral election (Nagasaki)" },
+    "url": null,
+    "role": null,
+    "summary": {
+      "ja": "候補者に同行し、挨拶回りや写真撮影などを行いました。陣営の Instagram と X の運用を任され、発信の企画から投稿までを担当した。公選法に詳しい SNS 運用ができます。社会と悔しさを勉強しました。",
+      "en": "I accompanied the candidate on greeting rounds and took photos. I was entrusted with the campaign's Instagram and X accounts, from planning posts to publishing them, so I can run social media with a working knowledge of Japan's election law. I learned about society — and about frustration."
+    },
+    "highlights": [],
+    "tags": []
+  },
+  {
+    "id": "finance_program",
+    "kind": "activity",
+    "period": { "ja": "2023年度", "en": "FY2023" },
+    "organization": { "ja": "東京大学「近未来金融システム創造プログラム」", "en": "Near-Future Financial System Creation Program, The University of Tokyo" },
+    "url": "https://todaifinanceinnovation.com/",
+    "role": null,
+    "summary": {
+      "ja": "研究者・官僚・起業家が講師を務め、AI やブロックチェーン、オルタナティブデータが金融をどう変えるかを議論するプログラム。指定討論者として講義の議論に加わり、金融の仕組みと技術の関係について理解を深めた。",
+      "en": "A lecture program led by researchers, policymakers, and entrepreneurs on how AI, blockchain, and alternative data are reshaping finance. As a designated discussant I took part in the lecture discussions and deepened my understanding of how financial systems and technology interact."
+    },
+    "highlights": [],
+    "tags": []
+  },
+  {
+    "id": "enrollment",
+    "kind": "education",
+    "period": { "ja": "2021.04", "en": "Apr 2021" },
+    "organization": { "ja": "長崎県立大学 入学", "en": "Entered the University of Nagasaki" },
+    "url": null,
+    "role": null,
+    "summary": {
+      "ja": "学際的という名のもとに好きなことを好き勝手やっていました。行政への政策提言や宇宙に気球を上げようとしたりしていました。専攻は公共政策学と歴史学と情報学だと思っています。人文科学のほうが性に合っていると思っています。お金のある大学あるいは蔵書数のある大学に行くことが大事です。",
+      "en": "In the name of being interdisciplinary, I did whatever I liked — from policy proposals to local government to trying to send a balloon into space. I consider my majors to be public policy, history, and informatics, though the humanities suit me better. Go to a university with money, or one with a big library."
+    },
+    "highlights": [],
+    "tags": []
+  }
+]

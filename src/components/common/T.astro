@@ -1,0 +1,15 @@
+---
+import type { Bilingual } from '../../types/profile.ts';
+
+/** 日英の両方を出力し、表示はヘッダーの切り替えに任せる */
+interface Props {
+  text: Bilingual;
+  as?: 'span' | 'p' | 'h1' | 'h2' | 'h3' | 'div' | 'dd';
+  class?: string;
+}
+
+const { text, as: Tag = 'span', class: className } = Astro.props;
+const classes = ['i18n', className].filter(Boolean).join(' ');
+---
+
+<Tag class={classes} lang="ja">{text.ja}</Tag><Tag class={classes} lang="en">{text.en}</Tag>

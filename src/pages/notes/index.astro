@@ -1,0 +1,68 @@
+---
+import NoteListItem from '../../components/common/NoteListItem.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getSortedNotes, type Note } from '../../lib/notes.ts';
+
+const notes = await getSortedNotes();
+const notesByYear = new Map<number, Note[]>();
+for (const note of notes) {
+  const year = note.data.date.getFullYear();
+  notesByYear.set(year, [...(notesByYear.get(year) ?? []), note]);
+}
+---
+
+<BaseLayout title="Notes" description="なんか色々書いてます。">
+  <main class="container">
+    <header class="page-header">
+      <p class="eyebrow">Notes</p>
+      <h1>ノート</h1>
+      <p class="page-lead">なんか色々書いてます。</p>
+    </header>
+    {
+      [...notesByYear].map(([year, yearNotes]) => (
+        <section class="year-group" aria-label={`${year} 年`}>
+          <h2 class="year-heading">{year}</h2>
+          <ul class="note-list">
+            {yearNotes.map((note) => (
+              <NoteListItem note={note} />
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </main>
+</BaseLayout>
+
+<style>
+  .page-header {
+    padding: clamp(3rem, 9vw, 5rem) 0 2rem;
+  }
+
+  .page-header h1 {
+    margin: 0.3rem 0 0.6rem;
+    font-size: clamp(2rem, 6vw, 2.6rem);
+    letter-spacing: 0.12em;
+  }
+
+  .page-lead {
+    margin: 0;
+    color: var(--text-soft);
+  }
+
+  .year-group {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 2.5rem;
+  }
+
+  .year-heading {
+    margin: 0 0 0.6rem;
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: 2.6rem;
+    letter-spacing: 0.04em;
+    color: var(--bg-raised);
+    -webkit-text-stroke: 1px var(--accent-line);
+    line-height: 1;
+  }
+</style>

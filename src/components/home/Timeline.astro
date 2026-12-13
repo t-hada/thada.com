@@ -1,0 +1,249 @@
+---
+import type { CareerEntry } from '../../types/profile.ts';
+import T from '../common/T.astro';
+
+interface Props {
+  career: CareerEntry[];
+}
+
+const { career } = Astro.props;
+---
+
+<section id="career" class="container section" aria-labelledby="career-heading">
+  <h2 id="career-heading" class="section-heading">
+    <T text={{ ja: '経歴', en: 'Career' }} />
+  </h2>
+  <div class="timeline" data-timeline>
+    <div class="timeline-rail" aria-hidden="true"><div class="timeline-progress"></div></div>
+    <ol class="timeline-list">
+      {
+        career.map((entry) => (
+          <li class={`timeline-item reveal kind-${entry.kind}`}>
+            <span class="timeline-marker" aria-hidden="true" />
+            <p class="timeline-period">
+              <T text={entry.period} />
+            </p>
+            <h3 class="timeline-organization">
+              {entry.url ? (
+                <a href={entry.url} {...(entry.url.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                  <T text={entry.organization} />
+                  <span class="title-arrow" aria-hidden="true">{entry.url.startsWith('http') ? '↗' : '→'}</span>
+                </a>
+              ) : (
+                <T text={entry.organization} />
+              )}
+            </h3>
+            {entry.role && (
+              <p class="timeline-role">
+                <T text={entry.role} />
+              </p>
+            )}
+            <T as="p" class="timeline-summary" text={entry.summary} />
+            {entry.highlights.length > 0 && (
+              <ul class="timeline-highlights">
+                {entry.highlights.map((highlight) => (
+                  <li>
+                    <h4>
+                      {highlight.url ? (
+                        <a href={highlight.url} target="_blank" rel="noopener noreferrer">
+                          <T text={highlight.title} />
+                          <span class="external" aria-hidden="true">↗</span>
+                        </a>
+                      ) : (
+                        <T text={highlight.title} />
+                      )}
+                    </h4>
+                    <T as="p" text={highlight.body} />
+                  </li>
+                ))}
+              </ul>
+            )}
+            {entry.tags.length > 0 && (
+              <ul class="tag-list timeline-tags">
+                {entry.tags.map((tag) => (
+                  <li>{tag}</li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<script>
+  // スクロール量に合わせてタイムラインの線を伸ばす
+  const timeline = document.querySelector<HTMLElement>('[data-timeline]');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (timeline && !reduceMotion) {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const rect = timeline.getBoundingClientRect();
+      const viewport_px = window.innerHeight * 0.6;
+      const progress = Math.min(1, Math.max(0, (viewport_px - rect.top) / rect.height));
+      timeline.style.setProperty('--timeline-progress', progress.toFixed(4));
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    update();
+  }
+</script>
+
+<style>
+  .timeline {
+    --timeline-progress: 1;
+    --rail-x: 0.45rem;
+    position: relative;
+  }
+
+  .timeline-rail {
+    position: absolute;
+    top: 0.6rem;
+    bottom: 0;
+    left: var(--rail-x);
+    width: 1px;
+    background: var(--rule);
+  }
+
+  .timeline-progress {
+    width: 100%;
+    height: 100%;
+    background: var(--accent-line);
+    transform-origin: top;
+    transform: scaleY(var(--timeline-progress));
+  }
+
+  .timeline-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .timeline-item {
+    position: relative;
+    padding: 0 0 3.2rem calc(var(--rail-x) + 1.8rem);
+  }
+
+  .timeline-marker {
+    position: absolute;
+    top: 0.55rem;
+    left: calc(var(--rail-x) - 0.4rem);
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1.5px solid var(--accent-line);
+    transition: background 0.6s 0.3s, transform 0.6s 0.3s;
+  }
+
+  .timeline-item.is-visible .timeline-marker,
+  :global(html:not(.js)) .timeline-marker {
+    background: var(--accent-line);
+  }
+
+  .kind-education .timeline-marker {
+    border-radius: 2px;
+    transform: rotate(45deg) scale(0.85);
+  }
+
+  .kind-activity .timeline-marker {
+    width: 0.6rem;
+    height: 0.6rem;
+    left: calc(var(--rail-x) - 0.3rem);
+    top: 0.65rem;
+  }
+
+  .timeline-period {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+  }
+
+  .timeline-organization {
+    margin: 0.15rem 0 0;
+    font-size: 1.2rem;
+  }
+
+  .timeline-organization a {
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .timeline-organization a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  .title-arrow {
+    margin-left: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.8em;
+    color: var(--text-muted);
+  }
+
+  .timeline-role {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
+  }
+
+  .timeline-summary {
+    margin: 0.7rem 0 0;
+    color: var(--text-soft);
+  }
+
+  .timeline-highlights {
+    list-style: none;
+    margin: 1.2rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .timeline-highlights > li {
+    padding: 1rem 1.2rem;
+    background: var(--bg-card);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+  }
+
+  .timeline-highlights h4 {
+    margin: 0 0 0.3rem;
+    font-size: 1rem;
+  }
+
+  .timeline-highlights h4 a {
+    text-decoration: none;
+  }
+
+  .timeline-highlights h4 a:hover {
+    color: var(--accent);
+  }
+
+  .timeline-highlights .external {
+    margin-left: 0.3rem;
+    font-family: var(--font-mono);
+    font-size: 0.8em;
+    color: var(--text-muted);
+  }
+
+  .timeline-highlights p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--text-soft);
+  }
+
+  .timeline-tags {
+    margin-top: 1rem;
+  }
+
+</style>

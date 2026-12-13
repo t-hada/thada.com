@@ -1,0 +1,113 @@
+---
+import { formatDate, type Note, noteExcerpt, noteHeading } from '../../lib/notes.ts';
+
+interface Props {
+  note: Note;
+}
+
+const { note } = Astro.props;
+const summary = note.data.description ?? (note.data.title ? noteExcerpt(note) : null);
+---
+
+<li class="note-item">
+  <a href={`/notes/${note.id}/`}>
+    <time datetime={note.data.date.toISOString()}>{formatDate(note.data.date)}</time>
+    <span class="note-body">
+      <span class={note.data.title ? 'note-title' : 'note-title is-untitled'}>{noteHeading(note)}</span>
+      {summary && <span class="note-summary">{summary}</span>}
+      {
+        note.data.tags.length > 0 && (
+          <span class="note-tags">
+            {note.data.tags.map((tag) => (
+              <span>#{tag}</span>
+            ))}
+          </span>
+        )
+      }
+    </span>
+    <span class="note-arrow" aria-hidden="true">→</span>
+  </a>
+</li>
+
+<style>
+  .note-item {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .note-item a {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr) 1.5rem;
+    gap: 1.2rem;
+    align-items: baseline;
+    padding: 1.3rem 0.2rem;
+    text-decoration: none;
+    transition: background 0.3s;
+  }
+
+  .note-item a:hover {
+    background: linear-gradient(90deg, var(--bg-raised), rgba(38, 38, 42, 0));
+  }
+
+  time {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+  }
+
+  .note-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    min-width: 0;
+  }
+
+  .note-title {
+    font-family: var(--font-serif);
+    font-size: 1.08rem;
+    font-weight: 600;
+    line-height: 1.6;
+  }
+
+  .note-title.is-untitled {
+    font-weight: 400;
+  }
+
+  .note-summary {
+    font-size: 0.88rem;
+    color: var(--text-soft);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .note-tags {
+    display: flex;
+    gap: 0.7rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+  }
+
+  .note-arrow {
+    color: var(--text-muted);
+    transition: transform 0.3s, color 0.3s;
+  }
+
+  .note-item a:hover .note-arrow {
+    transform: translateX(4px);
+    color: var(--accent);
+  }
+
+  @media (max-width: 560px) {
+    .note-item a {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.3rem;
+    }
+
+    .note-arrow {
+      display: none;
+    }
+  }
+</style>

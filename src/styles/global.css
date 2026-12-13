@@ -1,0 +1,342 @@
+
+:root {
+  /* 旧サイト（pixiewing.net）の黒基調を引き継ぐ */
+  --bg: #1c1c1d;
+  --bg-raised: #26262a;
+  --bg-card: #212529;
+  --bg-deep: #141415;
+  --text: #e8e8e8;
+  --text-soft: #bdbdc0;
+  --text-muted: #828282;
+  --rule: #424246;
+  --accent: #38b6e8;
+  --accent-line: #2698ba;
+  --shadow: rgba(0, 0, 0, 0.55);
+  --font-serif: 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Menlo', 'Consolas', monospace;
+  --column: 46rem;
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.9;
+  font-feature-settings: 'palt' 0;
+}
+
+main {
+  flex: 1;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+
+::selection {
+  background: rgba(38, 152, 186, 0.35);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--column) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* --- 日英切り替え（data-lang に合わない方を隠す） --- */
+html[data-lang='ja'] .i18n:lang(en),
+html[data-lang='en'] .i18n:lang(ja) {
+  display: none;
+}
+
+/* --- ヘッダー・フッター --- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(28, 28, 29, 0.85);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.site-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0.85rem var(--gutter);
+}
+
+.site-brand {
+  white-space: nowrap;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.9rem, 3vw, 1.8rem);
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 420px) {
+  .site-brand {
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+  }
+
+  .site-nav {
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+  }
+}
+
+.site-nav a {
+  text-decoration: none;
+  color: var(--text-soft);
+  padding: 0.2rem 0;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current='page'] {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
+
+.lang-toggle {
+  display: inline-flex;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 2px;
+  background: var(--bg-card);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.lang-toggle button {
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+  letter-spacing: 0.05em;
+}
+
+html[data-lang='ja'] .lang-toggle [data-set-lang='ja'],
+html[data-lang='en'] .lang-toggle [data-set-lang='en'] {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.site-footer {
+  margin-top: 6rem;
+  padding: 2rem var(--gutter) 2.5rem;
+  border-top: 1px solid var(--rule);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-align: center;
+  letter-spacing: 0.08em;
+}
+
+/* --- 共通の部品 --- */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin: 0 0 2.25rem;
+  font-size: clamp(1.4rem, 3.5vw, 1.8rem);
+}
+
+
+.section-heading::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+  transform: translateY(-0.35em);
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag-list li {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: var(--text-soft);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 0.05rem 0.45rem;
+  background: var(--bg-card);
+}
+
+.text-link {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 1px;
+}
+
+.text-link:hover {
+  color: var(--bg-deep);
+}
+
+/* --- 本文（ノート・本の詳細） --- */
+.prose {
+  font-size: 1.02rem;
+  line-height: 2;
+}
+
+.prose h2 {
+  margin: 3rem 0 1rem;
+  font-size: 1.4rem;
+}
+
+.prose h3 {
+  margin: 2.2rem 0 0.8rem;
+  font-size: 1.15rem;
+}
+
+.prose p,
+.prose ul,
+.prose ol {
+  margin: 0 0 1.3rem;
+}
+
+.prose a {
+  color: var(--accent);
+  word-break: break-all;
+}
+
+.prose blockquote {
+  margin: 1.8rem 0;
+  padding: 0.2rem 0 0.2rem 1.4rem;
+  border-left: 2px solid var(--accent-line);
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  color: var(--text-soft);
+}
+
+.prose sup {
+  font-family: var(--font-mono);
+  font-size: 0.65em;
+  color: var(--accent);
+}
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--bg-raised);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+}
+
+.prose pre {
+  overflow-x: auto;
+  padding: 1rem 1.2rem;
+  border-radius: 4px;
+  background: var(--bg-deep);
+  color: var(--bg);
+}
+
+/* --- スクロールで現れる要素（JS が有効なときだけ隠してから表示） --- */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0s);
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+.section {
+  padding-top: clamp(3.5rem, 9vw, 6rem);
+}
+
+.note-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}

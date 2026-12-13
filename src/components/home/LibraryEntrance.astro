@@ -1,0 +1,82 @@
+---
+/** Home から 3D の図書館へ入る扉 */
+---
+
+<a class="entrance container reveal" href="/library/">
+  <span class="entrance-door" aria-hidden="true">
+    <span class="entrance-light"></span>
+  </span>
+  <span class="entrance-text">
+    <span class="eyebrow">Library</span>
+    <span class="entrance-title">図書館</span>
+    <span class="entrance-description">図書館という空間が好きです。資本主義を卒業したら図書館を作る予定です。</span>
+  </span>
+</a>
+
+<style>
+  .entrance {
+    --door-frame: #7a4e2b;
+    --door-inside: #2a1b10;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: clamp(1.5rem, 5vw, 3rem);
+    align-items: center;
+    text-decoration: none;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+
+  .entrance-door {
+    position: relative;
+    display: block;
+    width: clamp(110px, 22vw, 170px);
+    aspect-ratio: 3 / 4.4;
+    border-radius: 999px 999px 4px 4px;
+    background: var(--door-inside);
+    border: 6px solid var(--door-frame);
+    overflow: hidden;
+    box-shadow: 0 24px 50px -20px rgba(255, 190, 110, 0.25);
+  }
+
+  .entrance-light {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 30%, rgba(255, 214, 150, 0.95), rgba(255, 190, 110, 0.35) 45%, rgba(42, 27, 16, 0) 75%),
+      repeating-linear-gradient(90deg, rgba(42, 27, 16, 0) 0 14px, rgba(42, 27, 16, 0.4) 14px 16px);
+    opacity: 0.55;
+    transition: opacity 0.5s;
+  }
+
+  .entrance:hover .entrance-light {
+    opacity: 1;
+  }
+
+  .entrance-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .entrance-title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.6rem, 4.5vw, 2.2rem);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+  }
+
+  .entrance-title::after {
+    content: ' →';
+    color: var(--accent);
+    display: inline-block;
+    transition: transform 0.3s;
+  }
+
+  .entrance:hover .entrance-title::after {
+    transform: translateX(6px);
+  }
+
+  .entrance-description {
+    color: var(--text-soft);
+  }
+</style>
