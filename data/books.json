@@ -1,1 +1,38 @@
-[]
+[
+  {
+    "id": "book_9784140913000",
+    "title": "道徳を競う帝国",
+    "subtitle": "マイノリティの権利はどこからきたのか",
+    "authors": [
+      "前田健太郎"
+    ],
+    "publisher": "NHK出版",
+    "isbn": "9784140913000",
+    "published_at": null,
+    "description": "多様性・公平性・包括性（DEI）と叫ばれるなかで、それが西洋のイズムに起因するものであるのかを調べた本。",
+    "categories": [],
+    "page_count": 320,
+    "images": {
+      "cover": null,
+      "back_cover": null,
+      "spine": null
+    },
+    "dimensions": {
+      "height_mm": 182,
+      "width_mm": 128,
+      "thickness_mm": 15
+    },
+    "binding": "right",
+    "color": null,
+    "links": [
+      {
+        "label": "ノート「みんな誰だって相対主義」",
+        "url": "/notes/minna_soutaishugi/"
+      },
+      {
+        "label": "版元ドットコム",
+        "url": "https://www.hanmoto.com/bd/isbn/9784140913000"
+      }
+    ]
+  }
+]

@@ -1,1 +1,24 @@
-[]
+[
+  {
+    "id": "record_9784140913000",
+    "book_id": "book_9784140913000",
+    "status": "reading",
+    "purchased_at": null,
+    "started_at": null,
+    "finished_at": null,
+    "rating": null,
+    "favorite": false,
+    "review": "そうやって社会はアップデートしてきたのだろう。社会という存在自体にある種の循環参照的な要素をはらんでいるのかもしれない。そんな社会が僕は好きだし、もっと良くなると思っています。",
+    "notes": [],
+    "quotes": [
+      {
+        "page": 22,
+        "content": "マイノリティの政治運動が、決して１国内で生じるものではないということである。"
+      }
+    ],
+    "tags": [
+      "DEI",
+      "政治"
+    ]
+  }
+]
