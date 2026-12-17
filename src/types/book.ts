@@ -26,6 +26,8 @@ export interface BookDimensions {
 export interface Book {
   id: string;
   title: string;
+  /** 副題（無ければ null）。背表紙には書名だけを出す */
+  subtitle: string | null;
   authors: string[];
   publisher: string | null;
   isbn: string | null;

@@ -31,6 +31,7 @@ const color = bookColor(book);
           </span>
           <div>
             <h1>{book.title}</h1>
+            {book.subtitle && <p class="book-subtitle">{book.subtitle}</p>}
             <p class="book-authors">{book.authors.join('・')}</p>
             <dl class="book-meta">
               <dt>状態</dt><dd>{statusLabel(record.status)}</dd>
@@ -117,6 +118,12 @@ const color = bookColor(book);
   h1 {
     margin: 0;
     font-size: clamp(1.5rem, 4.5vw, 2.1rem);
+  }
+
+  .book-subtitle {
+    margin: 0.2rem 0 0;
+    font-family: var(--font-serif);
+    color: var(--text-soft);
   }
 
   .book-authors {

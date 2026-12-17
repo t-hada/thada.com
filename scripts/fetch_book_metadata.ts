@@ -66,7 +66,15 @@ function isbn13CheckDigit(first12: string): string {
 function formatPersonName(raw: string): string {
   const parts = raw.split(',').map((part) => part.trim()).filter((part) => part && !/^\d{3,4}-?(\d{3,4})?$/.test(part));
   const is_latin = parts.every((part) => /^[\x20-\x7e]+$/.test(part));
-  return is_latin ? [...parts].reverse().join(' ') : parts.join('');
+  // 和名は「前田 健太郎」のように姓名の間に空白が入って届くことがあるので詰める
+  return is_latin ? [...parts].reverse().join(' ') : parts.join('').replace(/[\s\u3000]+/g, '');
+}
+
+/** 「書名 : 副題」の形で届く書名を書名と副題に分ける */
+export function splitTitle(raw: string): { title: string; subtitle: string | null } {
+  const [title, ...rest] = raw.split(/\s+[:：]\s+/);
+  const subtitle = rest.join(' ').trim();
+  return { title: (title ?? raw).trim(), subtitle: subtitle || null };
 }
 
 /** 「200403」「20040315」→「2004-03」「2004-03-15」 */
@@ -144,7 +152,8 @@ function mergeMetadata(openBd: Partial<Metadata>, ndl: Partial<Metadata>): Metad
   return {
     title: openBd.title ?? ndl.title ?? null,
     authors: openBd.authors?.length ? openBd.authors : (ndl.authors ?? []),
-    publisher: openBd.publisher ?? ndl.publisher ?? null,
+    // 「ＮＨＫ出版」のような全角英数を半角に揃える
+    publisher: (openBd.publisher ?? ndl.publisher)?.normalize('NFKC') ?? null,
     published_at: openBd.published_at ?? ndl.published_at ?? null,
     description: openBd.description ?? '',
     categories: ndl.categories ?? [],
@@ -206,9 +215,11 @@ async function main(): Promise<void> {
       continue;
     }
     const id = `book_${isbn}`;
+    const { title, subtitle } = splitTitle(metadata.title);
     const book: Book = {
       id,
-      title: metadata.title,
+      title,
+      subtitle,
       authors: metadata.authors.length > 0 ? metadata.authors : ['著者不明'],
       publisher: metadata.publisher,
       isbn,

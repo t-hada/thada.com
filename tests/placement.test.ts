@@ -26,6 +26,7 @@ function sampleLibrary(count: number): { books: Book[]; records: ReadingRecord[]
     books.push({
       id,
       title: `本 ${index}`,
+      subtitle: null,
       authors: ['著者'],
       publisher: null,
       isbn: null,

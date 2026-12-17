@@ -213,6 +213,11 @@ html.is-fullscreen body {
   border-left: 3px solid var(--panel-line);
 }
 
+.library-panel-subtitle {
+  margin: 0.1rem 0 0;
+  font-size: 0.95rem;
+}
+
 .library-panel-authors {
   margin: 0.2rem 0 0.8rem;
 }

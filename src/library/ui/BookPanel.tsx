@@ -7,6 +7,7 @@ export function BookPanel({ libraryBook }: { libraryBook: LibraryBook }) {
   return (
     <aside className="library-panel" aria-label={`${book.title} の読書記録`}>
       <h2>{book.title}</h2>
+      {book.subtitle && <p className="library-panel-subtitle">{book.subtitle}</p>}
       <p className="library-panel-authors">{book.authors.join('・')}</p>
       <dl className="library-panel-meta">
         <dt>状態</dt>
